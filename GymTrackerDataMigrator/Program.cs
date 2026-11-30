@@ -271,12 +271,23 @@ void RebuildSeededWorkouts(EntityDBContext context)
     }
     context.SaveChanges();
 
-    var seededNames = workouts.Select(x => x.Name).ToArray();
+    var seededNames = workouts
+    .Select(x => x.Name)
+    .Distinct()
+    .ToList();
+
     var templateExerciseIds = context.LKP_TemplateExercise
         .AsNoTracking()
         .Where(x => seededNames.Contains(x.WorkoutTemplate.Name))
         .Select(x => x.Id)
         .ToList();
+
+    //var seededNames = workouts.Select(x => x.Name).ToArray();
+    //var templateExerciseIds = context.LKP_TemplateExercise
+    //    .AsNoTracking()
+    //    .Where(x => seededNames.Contains(x.WorkoutTemplate.Name))
+    //    .Select(x => x.Id)
+    //    .ToList();
 
     if (templateExerciseIds.Count > 0)
     {

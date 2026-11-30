@@ -1,0 +1,4 @@
+services:
+  gymtracker:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development

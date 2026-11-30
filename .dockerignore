@@ -1,0 +1,22 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+
+# Source control
+.git/
+.gitignore
+
+# IDE settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
